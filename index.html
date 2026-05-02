@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-lang-key="title"></title>
+    <link rel="stylesheet" href="./assets/css/style.css" />
+
+    <style>
+      body {
+        opacity: 1;
+        transition: opacity 1s ease;
+      }
+
+      body.page-fade-out {
+        opacity: 0;
+      }
+
+      .topics-wrapper {
+        position: fixed;
+        bottom: -5vw;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100vw;
+        height: 50vw;
+        overflow-y: hidden;
+      }
+
+      .topics {
+        position: absolute;
+        top: 5vw;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80vw;
+        height: 80vw;
+      }
+
+      .topics .topic {
+        position: absolute;
+        width: 20vw;
+        height: 20vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-decoration: none;
+        top: 50%;
+        left: 20%;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, -50%) scale(0.65);
+      }
+
+      .topic-1 {
+        --final-top: 30%;
+        --final-left: 10%;
+      }
+
+      .topic-2 {
+        --final-top: 9%;
+        --final-left: 35%;
+      }
+
+      .topic-3 {
+        --final-top: 8%;
+        --final-left: 66%;
+      }
+
+      .topic-4 {
+        --final-top: 30%;
+        --final-left: 90%;
+      }
+
+      .topics .topic span {
+        position: absolute;
+        z-index: 999;
+        color: #69194f;
+        font-family: "BalooRegular";
+        font-size: 1.5vw;
+        line-height: 1.2;
+        display: block;
+      }
+
+      .topic .num {
+        top: 28%;
+      }
+
+      .topic .text {
+        margin-top: 5%;
+        width: 50%;
+        text-align: center;
+      }
+
+      .topics .topic .outer-flower {
+        width: 100%;
+        position: relative;
+      }
+
+      .outer-flower .outer {
+        width: 100%;
+        display: block;
+        animation: spin 6s linear infinite;
+        scale: 1;
+        transition: scale 0.35s ease;
+      }
+
+      .topic:hover .outer {
+        scale: 0.9; /* or whatever reduced size you want */
+      }
+      @keyframes spin {
+        to {
+          rotate: 360deg;
+        }
+      }
+
+      .outer-flower .inner {
+        position: absolute;
+        width: 70%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .page-title {
+        opacity: 0;
+        transform: translateY(18vw) translateX(-50%);
+        transition:
+          transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.8s ease;
+      }
+
+      body.page-open .click {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      body.page-open .page-title {
+        opacity: 1;
+        transform: translateY(0) translateX(-50%);
+      }
+
+      body.page-open .topics .topic {
+        pointer-events: auto;
+      }
+
+      body.page-open .topic-1 {
+        animation: topic-1-move 1.5s linear(0, 0.15, 0.35, 0.58, 0.78, 0.92, 1)
+          forwards;
+        animation-delay: 2.5s;
+      }
+
+      body.page-open .topic-2 {
+        animation: topic-2-move 2s linear(0, 0.12, 0.3, 0.52, 0.72, 0.9, 1)
+          forwards;
+        animation-delay: 1.75s;
+      }
+
+      body.page-open .topic-3 {
+        animation: topic-3-move 2.4s linear(0, 0.1, 0.28, 0.5, 0.72, 0.9, 1)
+          forwards;
+        animation-delay: 1s;
+      }
+
+      body.page-open .topic-4 {
+        animation: topic-4-move 2.6s linear(0, 0.1, 0.25, 0.45, 0.65, 0.85, 1)
+          forwards;
+        animation-delay: 0.15s;
+      }
+
+      @keyframes topic-1-move {
+        0% {
+          top: 45%;
+          left: 7%;
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        50% {
+          top: 40%;
+          left: 7%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        100% {
+          top: 30%;
+          left: 10%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+
+      @keyframes topic-2-move {
+        0% {
+          top: 45%;
+          left: 7%;
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        25% {
+          top: 25%;
+          left: 15%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        50% {
+          top: 20%;
+          left: 18%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        75% {
+          top: 12%;
+          left: 30%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        100% {
+          top: 9.2%;
+          left: 35%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+
+      @keyframes topic-3-move {
+        0% {
+          top: 45%;
+          left: 7%;
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        20% {
+          top: 25%;
+          left: 15%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        40% {
+          top: 12%;
+          left: 30%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        60% {
+          top: 8%;
+          left: 46%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        80% {
+          top: 8%;
+          left: 50%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        100% {
+          top: 10%;
+          left: 66%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+
+      @keyframes topic-4-move {
+        0% {
+          top: 45%;
+          left: 7%;
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        15% {
+          top: 25%;
+          left: 15%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        30% {
+          top: 13%;
+          left: 30%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        45% {
+          top: 8%;
+          left: 46%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        60% {
+          top: 8%;
+          left: 58%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        75% {
+          top: 13%;
+          left: 70%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        90% {
+          top: 20%;
+          left: 82%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        100% {
+          top: 30%;
+          left: 90%;
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="home-button home-btn" href="index.html">
+      <img src="./assets/images/home-btn.png" alt="" />
+    </a>
+
+    <div class="page-title">
+      <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="title-curve" d="M 50,200 A 150,150 0 0,1 350,200" />
+        </defs>
+
+        <text
+          class="curved-title"
+          stroke="white"
+          stroke-width="0.4vw"
+          paint-order="stroke fill"
+        >
+          <textPath href="#title-curve" startOffset="50%" text-anchor="middle">
+            <tspan data-lang-key="title"></tspan>
+          </textPath>
+        </text>
+      </svg>
+    </div>
+
+    <div class="language-container">
+      <div class="english active">E</div>
+      <div class="hindi">H</div>
+      <div class="gujrati">G</div>
+    </div>
+    <button class="click" data-lang-key="click">Click</button>
+
+    <div class="topics-wrapper">
+      <div class="topics">
+        <a class="topic topic-1" href="topic-1.html">
+          <span class="num num-1" data-lang-key="num-1"></span>
+          <span class="text text-1" data-lang-key="topic-1"></span>
+          <div class="outer-flower">
+            <img class="outer" src="./assets/images/outer-circle.png" alt="" />
+            <img class="inner" src="./assets/images/circle.png" alt="" />
+          </div>
+        </a>
+
+        <a class="topic topic-2" href="topic-2.html">
+          <span class="num num-2" data-lang-key="num-2"></span>
+          <span class="text text-2" data-lang-key="topic-2"></span>
+          <div class="outer-flower">
+            <img class="outer" src="./assets/images/outer-circle.png" alt="" />
+            <img class="inner" src="./assets/images/circle.png" alt="" />
+          </div>
+        </a>
+
+        <a class="topic topic-3" href="topic-3.html">
+          <span class="num num-3" data-lang-key="num-3"></span>
+          <span class="text text-3" data-lang-key="topic-3"></span>
+          <div class="outer-flower">
+            <img class="outer" src="./assets/images/outer-circle.png" alt="" />
+            <img class="inner" src="./assets/images/circle.png" alt="" />
+          </div>
+        </a>
+
+        <a class="topic topic-4" href="topic-4.html">
+          <span class="num num-4" data-lang-key="num-4"></span>
+          <span class="text text-4" data-lang-key="topic-4"></span>
+          <div class="outer-flower">
+            <img class="outer" src="./assets/images/outer-circle.png" alt="" />
+            <img class="inner" src="./assets/images/circle.png" alt="" />
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <script>
+      const clickBtn = document.querySelector(".click");
+      const topicLinks = document.querySelectorAll(".topic");
+
+      clickBtn.addEventListener("click", () => {
+        document.body.classList.add("page-open");
+      });
+
+      topicLinks.forEach((topic) => {
+        topic.addEventListener("click", (e) => {
+          e.preventDefault();
+
+          const targetPage = topic.getAttribute("href");
+
+          document.body.classList.add("page-fade-out");
+
+          setTimeout(() => {
+            window.location.href = targetPage;
+          }, 1200);
+        });
+      });
+    </script>
+
+    <script src="./assets/js/app.js"></script>
+  </body>
+</html>
+
+

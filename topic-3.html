@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-lang-key="topic-3"></title>
+
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <style>
+      body {
+        opacity: 0;
+        background-image: url("./assets/images/bg-img-1.png");
+        animation: pageFadeIn 1.2s ease forwards;
+      }
+
+      @keyframes pageFadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      main {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .left-container,
+      .right-container {
+        position: relative;
+        width: 50%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation-duration: 2s;
+        animation-timing-function: ease;
+        animation-fill-mode: forwards;
+      }
+
+      .left-container {
+        transform: translateX(50%);
+        animation-name: leftContainerMove;
+        z-index: 100;
+      }
+
+      .right-container {
+        z-index: 20;
+        transform: translateX(-50%);
+        animation-name: rightContainerMove;
+      }
+
+      @keyframes leftContainerMove {
+        from {
+          transform: translateX(50%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes rightContainerMove {
+        from {
+          transform: translateX(-50%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      .left-container .outer-layer,
+      .inner-layer {
+        width: 43vw;
+        height: 43vw;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .left-container .outer-layer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .left-container .outer-layer .inner-layer .circle {
+        width: 35vw;
+        height: 35vw;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      main img {
+        position: relative;
+        width: 100%;
+        display: block;
+        object-fit: contain;
+      }
+
+      .home-btn {
+        opacity: 1;
+      }
+
+      .video-swiper {
+        position: absolute;
+        width: 78%;
+        height: 78%;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        overflow: hidden;
+        z-index: 2;
+      }
+
+      .video-swiper .swiper-slide {
+        width: 100%;
+        height: 100%;
+      }
+
+      .video-swiper video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .content-frame {
+        position: relative;
+        width: 42vw;
+      }
+
+      .content-frame > img {
+        width: 100%;
+        display: block;
+      }
+
+      .content-swiper {
+        position: absolute;
+        width: 68%;
+        height: 58%;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+      }
+
+      .content-swiper .swiper-slide {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        font-size: 1.6vw;
+        line-height: 1.4;
+        color: #5b220f;
+        font-family: "BalooRegular", sans-serif;
+        padding: 1vw;
+        box-sizing: border-box;
+      }
+
+      .swiper-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 5vw;
+        height: 5vw;
+        z-index: 999;
+        cursor: pointer;
+        transition: transform 0.4s ease;
+        display: block;
+        object-fit: contain;
+      }
+
+      .swiper-nav-btn:hover {
+        transform: translateY(-50%) scale(1.08);
+      }
+
+      .prev-btn {
+        left: 0;
+      }
+
+      .next-btn {
+        right: 0;
+      }
+
+      .swiper-nav-btn.is-hidden-nav {
+        display: none !important;
+      }
+
+      .right-container .title {
+        position: absolute;
+        top: 6.5vw;
+        width: 30vw;
+      }
+      .right-container .title-img {
+        width: 100%;
+        object-fit: contain;
+        display: block;
+        position: relative;
+      }
+
+      .title-1 {
+        position: absolute;
+        width: 90%;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        gap: 1vw;
+        text-align: center;
+        color: white;
+        justify-content: center;
+        font-family: "BalooRegular", sans-serif !important;
+        font-size: 1.5vw !important;
+      }
+
+      .title-1 .num,
+      .title-1 .text {
+        text-shadow: -0.1vw 0.3vw 0.1vw rgba(0, 0, 0, 0.553) !important;
+      }
+      /* NAV BUTTON HOVER IMAGE */
+      .prev-btn:hover {
+        content: url("./assets/images/prev-btn-active.png");
+      }
+
+      .next-btn:hover {
+        content: url("./assets/images/next-btn-active.png");
+      }
+
+      /* TOPIC DEFAULT */
+      .topics .topic {
+        color: #5b220f;
+        transition:
+          color 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      /* TOPIC HOVER + ACTIVE */
+      .topics .topic:hover,
+      .topics .topic.active {
+        background-image: url("./assets/images/topic-active-btn.png");
+        color: white;
+        transform: scale(1.08);
+      }
+
+      .topics .topic:hover span,
+      .topics .topic.active span {
+        color: white;
+      }
+
+      .topics {
+        position: absolute;
+        bottom: 5vw;
+        width: 20vw;
+        height: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .topics .topic {
+        position: relative;
+        text-decoration: none;
+        background-image: url("./assets/images/topic-btn.png");
+        width: 4vw;
+        height: 4vw;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+      }
+
+      .topics .topic span {
+        position: absolute;
+        z-index: 100;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        font-family: "BalooRegular", sans-serif !important;
+        font-size: 1.5vw !important;
+        color: #69194f;
+      }
+      .left-container .outer-layer > img,
+      .left-container .inner-layer > img {
+        transition: transform 0.8s ease;
+        transform: rotate(0deg);
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="home-button home-btn" href="index.html">
+      <img src="./assets/images/home.png" alt="" />
+    </a>
+
+    <div class="language-container">
+      <div class="english active">E</div>
+      <div class="hindi">H</div>
+      <div class="gujrati">G</div>
+    </div>
+
+    <main>
+      <div class="left-container">
+        <div class="outer-layer">
+          <img src="./assets/images/pink-wheel.png" alt="" />
+
+          <div class="inner-layer">
+            <img src="./assets/images/yellow-wheel.png" alt="" />
+
+            <div class="circle">
+              <img src="./assets/images/circle-1.png" alt="" />
+
+              <div class="swiper video-swiper">
+                <div class="swiper-wrapper">
+                  <div class="swiper-slide">
+                    <video
+                      src="./assets/videos/topic-3/lavel 3_p1.mp4"
+                      muted
+                      playsinline
+                    ></video>
+                  </div>
+                  <div class="swiper-slide">
+                    <video
+                      src="./assets/videos/topic-3/lavel 3_p2.mp4"
+                      muted
+                      playsinline
+                    ></video>
+                  </div>
+                  <div class="swiper-slide">
+                    <video
+                      src="./assets/videos/topic-3/lavel 3_p3.mp4"
+                      muted
+                      playsinline
+                    ></video>
+                  </div>
+                  <div class="swiper-slide">
+                    <video
+                      src="./assets/videos/topic-3/lavel 3_p4.mp4"
+                      muted
+                      playsinline
+                    ></video>
+                  </div>
+                  <div class="swiper-slide">
+                    <video
+                      src="./assets/videos/topic-3/lavel 3_ p5.mp4"
+                      muted
+                      playsinline
+                    ></video>
+                  </div>
+                  <div class="swiper-slide">
+                    <video
+                      src="./assets/videos/topic-3/lavel 3_p6.mp4"
+                      muted
+                      playsinline
+                    ></video>
+                  </div>
+                  <div class="swiper-slide">
+                    <video
+                      src="./assets/videos/topic-3/"
+                      muted
+                      playsinline
+                    ></video>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-container">
+        <div class="title">
+          <img class="title-img" src="assets/images/title.png" alt="" />
+          <div class="title-1">
+            <div class="text" data-lang-key="topic-3.3"></div>
+          </div>
+        </div>
+        <img
+          class="swiper-nav-btn prev-btn"
+          src="./assets/images/prev-btn.png"
+          alt=""
+        />
+
+        <div class="content-frame">
+          <img src="./assets/images/swiper-content.png" alt="" />
+
+          <div class="swiper content-swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <span data-lang-key="slide-3.1"></span>
+              </div>
+              <div class="swiper-slide">
+                <span data-lang-key="slide-3.2"></span>
+              </div>
+              <div class="swiper-slide">
+                <span data-lang-key="slide-3.3"></span>
+              </div>
+              <div class="swiper-slide">
+                <span data-lang-key="slide-3.4"></span>
+              </div>
+              <div class="swiper-slide">
+                <span data-lang-key="slide-3.5"></span>
+              </div>
+              <div class="swiper-slide">
+                <span data-lang-key="slide-3.6"></span>
+              </div>
+              <div class="swiper-slide">
+                <span data-lang-key="slide-3.7"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <img
+          class="swiper-nav-btn next-btn"
+          src="./assets/images/next-btn.png"
+          alt=""
+        />
+
+        <div class="topics">
+          <a href="topic-1.html" class="topic">
+            <span data-lang-key="num-1"></span>
+          </a>
+          <a href="topic-2.html" class="topic">
+            <span data-lang-key="num-2"></span>
+          </a>
+          <a href="topic-3.html" class="topic active">
+            <span data-lang-key="num-3"></span>
+          </a>
+          <a href="topic-4.html" class="topic">
+            <span data-lang-key="num-4"></span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="./assets/js/app.js"></script>
+
+    <script>
+      const prevBtn = document.querySelector(".prev-btn");
+      const nextBtn = document.querySelector(".next-btn");
+
+      const outerLayerImg = document.querySelector(".outer-layer > img");
+      const innerLayerImg = document.querySelector(".inner-layer > img");
+
+      let currentSlide = 0;
+      const totalSlides = 10;
+
+      const videoSwiper = new Swiper(".video-swiper", {
+        effect: "fade",
+        allowTouchMove: false,
+        speed: 700,
+        fadeEffect: {
+          crossFade: true,
+        },
+      });
+
+      const contentSwiper = new Swiper(".content-swiper", {
+        effect: "fade",
+        allowTouchMove: false,
+        speed: 700,
+        fadeEffect: {
+          crossFade: true,
+        },
+      });
+
+      function updateButtons() {
+        if (currentSlide === 0) {
+          prevBtn.classList.add("is-hidden-nav");
+        } else {
+          prevBtn.classList.remove("is-hidden-nav");
+        }
+
+        if (currentSlide === totalSlides - 1) {
+          nextBtn.classList.add("is-hidden-nav");
+        } else {
+          nextBtn.classList.remove("is-hidden-nav");
+        }
+      }
+
+      function updateLayerRotation(index) {
+        let innerRotate = 0;
+        let outerRotate = 0;
+
+        if (index > 0) {
+          if (index % 2 === 1) {
+            innerRotate = 40;
+            outerRotate = -40;
+          } else {
+            innerRotate = -40;
+            outerRotate = 40;
+          }
+        }
+
+        innerLayerImg.style.transform = `rotate(${innerRotate}deg)`;
+        outerLayerImg.style.transform = `rotate(${outerRotate}deg)`;
+      }
+
+      function playActiveVideo(index) {
+        document.querySelectorAll(".video-swiper video").forEach((video, i) => {
+          video.pause();
+          video.currentTime = 0;
+
+          if (i === index) {
+            video.play().catch(() => {});
+          }
+        });
+      }
+
+      function goToSlide(index) {
+        currentSlide = index;
+
+        contentSwiper.slideTo(currentSlide);
+        videoSwiper.slideTo(currentSlide);
+
+        updateButtons();
+        updateLayerRotation(currentSlide);
+        playActiveVideo(currentSlide);
+      }
+
+      nextBtn.addEventListener("click", () => {
+        if (currentSlide < totalSlides - 1) {
+          goToSlide(currentSlide + 1);
+        }
+      });
+
+      prevBtn.addEventListener("click", () => {
+        if (currentSlide > 0) {
+          goToSlide(currentSlide - 1);
+        }
+      });
+
+      goToSlide(0);
+    </script>
+  </body>
+</html>
