@@ -51,8 +51,7 @@ function isPageRefresh() {
 
 // load language
 window.addEventListener("DOMContentLoaded", () => {
-  fetch("./assets/json/data.json")
-    .then((res) => res.json())
+  Promise.resolve(window.samayikData)
     .then((data) => {
       translations = data;
 

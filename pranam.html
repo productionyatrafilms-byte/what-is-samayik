@@ -4,26 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-lang-key="pranam"></title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-    />
     <link rel="stylesheet" href="./assets/css/style.css" />
     <style>
       body{
         background-image: url("./assets/images/pranam-bg-img.png");
       }
+      /* pranam video: rounded white box (415:464) in the white disc */
       .mascot{
         position: absolute;
-        width: 40%;
-        top: 55%;
+        width: 42%;
+        height: auto;
+        aspect-ratio: 415 / 464;
+        object-fit: cover;
+        top: 54.5%;
         left: 50%;
         transform: translate(-50%, -50%);
+        border-radius: 50% / 40%;
+        background: transparent;
+        z-index: 5;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%), linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%);
+        -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%), linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.8) 2%, rgba(0, 0, 0, 0.95) 4%, #000 6%, #000 90%, rgba(0, 0, 0, 0.95) 96%, rgba(0, 0, 0, 0.8) 98%, transparent 100%);
+        mask-composite: intersect;
       }
     </style>
   </head>
-  <body>
-    <video autoplay muted loop playsinline id="bg-video">
+  <body data-load-sound="pranam">
+    <video preload="auto" autoplay muted loop playsinline id="bg-video">
       <source
         src="./assets/videos/0_Calculator_Object_1920x1080.mp4"
         type="video/webm"
@@ -32,7 +39,7 @@
     </video>
 
     <a href="topic-4.html" class="back-btn">
-      <i class="fa-solid fa-arrow-left"></i>
+      <img src="./assets/images/back.png" alt="Back" />
     </a>
 
     <div class="language-container">
@@ -45,7 +52,7 @@
       <div class="pranam-img">
         <span data-lang-key="pranam"></span>
         <img class="pranam-image" src="./assets/images/pranam-img.png" alt="" />
-        <img class="mascot" src="assets/images/mascot.png" alt="">
+        <video class="mascot" src="./assets/videos/pranam.mp4" preload="auto" autoplay muted loop playsinline></video>
       </div>
       <a href="index.html" class="home-btn-1">
         <span data-lang-key="home"></span>
@@ -53,6 +60,8 @@
       </a>
     </div>
 
+    <script src="./assets/js/data.js"></script>
+    <script src="./assets/js/sound.js"></script>
     <script>
       const btnEn = document.querySelector(".english");
       const btnHi = document.querySelector(".hindi");
@@ -92,8 +101,7 @@
       }
 
       window.addEventListener("DOMContentLoaded", () => {
-        fetch("./assets/json/data.json")
-          .then((res) => res.json())
+        Promise.resolve(window.samayikData)
           .then((data) => {
             translations = data;
             applyLanguage(DEFAULT_LANG);

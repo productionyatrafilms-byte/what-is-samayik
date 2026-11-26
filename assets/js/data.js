@@ -1,4 +1,4 @@
-{
+window.samayikData = {
   "English": {
     "title": "WHAT IS SAMAYIK ?",
     "topic-1": "Why should we do Samayik?",
@@ -219,4 +219,4 @@
     "slide-4.10":
       "આપણે વારંવાર ઘડિયાળ તરફ જોવું જોઈએ નહીં અને સામાયિક સમાપ્ત થાય તેની રાહ જોવી જોઈએ નહીં."
   }
-}
+};

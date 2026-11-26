@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="./assets/css/style.css" />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+      href="./assets/plugins/swiper/swiper-bundle.min.css"
     />
 
     <style>
@@ -207,9 +207,12 @@
         display: none !important;
       }
 
+      /* anchored to the screen centre in vw, so it never drifts on resize */
       .right-container .title {
         position: absolute;
-        top: 6.5vw;
+        top: calc(50% - 21.6vw);
+        left: 50%;
+        transform: translateX(-50%);
         width: 30vw;
       }
 
@@ -237,7 +240,7 @@
 
       .title-1 .num,
       .title-1 .text {
-        text-shadow: -0.1vw 0.3vw 0.1vw rgba(0, 0, 0, 0.553) !important;
+        text-shadow: none !important;
       }
 
       .prev-btn:hover {
@@ -267,9 +270,12 @@
         color: white;
       }
 
+      /* anchored to the centre of the screen in vw, so it never drifts on resize */
       .topics {
         position: absolute;
-        bottom: 5vw;
+        top: calc(50% + 19.1vw);
+        left: 50%;
+        transform: translateX(-50%);
         width: 20vw;
         height: auto;
         display: flex;
@@ -327,84 +333,108 @@
                 <div class="swiper-wrapper">
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-1/lavel1_p1.mp4"
+                      src="./assets/videos/topic-1/1.mp4"
+                      preload="auto"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-1/lavel1_p2.mp4"
+                      src="./assets/videos/topic-1/2.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-1/lavel1_p3.mp4"
+                      src="./assets/videos/topic-1/3.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-1/lavel1_p4.mp4"
+                      src="./assets/videos/topic-1/4.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-1/lavel1_p5 v1.mp4"
+                      src="./assets/videos/topic-1/5.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-1/lavel1_p6 v1.mp4"
+                      src="./assets/videos/topic-1/6.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-1/lavel1_p7 v1.mp4"
+                      src="./assets/videos/topic-1/7.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-1/lavel1_p8.mp4"
+                      src="./assets/videos/topic-1/8.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-1/lavel1_p10.mp4"
+                      src="./assets/videos/topic-1/9.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-1/lavel1_p9 v1.mp4"
+                      src="./assets/videos/topic-1/10.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-1/lavel1_p11 v2.mp4"
+                      src="./assets/videos/topic-1/11.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-1/lavel1_p12.mp4"
+                      src="./assets/videos/topic-1/12.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
@@ -484,22 +514,28 @@
         <div class="topics">
           <a href="topic-1.html" class="topic active">
             <span data-lang-key="num-1"></span>
+          <em class="topic-tip" data-lang-key="topic-1"></em>
           </a>
           <a href="topic-2.html" class="topic">
             <span data-lang-key="num-2"></span>
+          <em class="topic-tip" data-lang-key="topic-2"></em>
           </a>
           <a href="topic-3.html" class="topic">
             <span data-lang-key="num-3"></span>
+          <em class="topic-tip" data-lang-key="topic-3"></em>
           </a>
           <a href="topic-4.html" class="topic">
             <span data-lang-key="num-4"></span>
+          <em class="topic-tip" data-lang-key="topic-4"></em>
           </a>
         </div>
       </div>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="./assets/plugins/swiper/swiper-bundle.min.js"></script>
+    <script src="./assets/js/data.js"></script>
     <script src="./assets/js/app.js"></script>
+    <script src="./assets/js/sound.js"></script>
 
     <script>
   const prevBtn = document.querySelector(".prev-btn");
@@ -567,6 +603,7 @@ function updateLayerRotation(index) {
       video.currentTime = 0;
 
       if (i === index) {
+        video.preload = "auto";
         video.play().catch(() => {});
       }
     });

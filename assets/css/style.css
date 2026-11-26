@@ -51,10 +51,11 @@ body {
   padding: 0;
   width: 100%;
   height: 100%;
+  overflow: hidden;
 }
 
 body {
-  width: 100vw !important;
+  width: 100% !important;
   height: 100%;
   background-image: url("../images/bg-img.png");
   background-size: cover;
@@ -125,7 +126,7 @@ body {
 .language-container {
   position: fixed;
   top: 2.5vw;
-  right: 5%;
+  right: 1vw;
   display: flex;
   width: 9vw;
   padding: 0.2vw 0.3vw;
@@ -287,31 +288,57 @@ body {
   left: 4%;
   top: 4%;
   width: 3vw;
-  height: 3vw;
-  background-color: white;
-  border: 0.25vw solid white;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  height: auto;
+  line-height: 0;
   text-decoration: none;
   transform: scale(1);
   transition: transform 0.3s ease;
   z-index: 50;
 }
 
-.back-btn i {
-  color: #1C6152;
-  font-size: 1vw;
-  transition: font-size 0.3s ease;
+.back-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .back-btn:hover {
-  transform: scale(1.05);
-  background-color: #1C6152;
+  transform: scale(1.1);
+}
+/* tooltip with the topic name on the bottom navbar buttons */
+.topics .topic .topic-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.8vw);
+  transform: translate(-50%, 0.4vw);
+  width: max-content;
+  max-width: 18vw;
+  padding: 0.5vw 1vw;
+  border-radius: 1vw;
+  background: #fff;
+  color: #69194f;
+  font-family: "BalooRegular", sans-serif;
+  font-style: normal;
+  font-size: 1.1vw;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 0.2vw 0.6vw rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  z-index: 200;
 }
 
-.back-btn:hover i {
-  font-size: 1.2vw;
-  color: white !important;
+.topics .topic:hover .topic-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Gujarati: bold Noto Sans Gujarati everywhere (Latin letters and digits fall back to Baloo) */
+body[data-lang="gu"],
+body[data-lang="gu"] *:not(.swiper-notification):not(.language-container):not(.language-container *) {
+  font-family: "NotoSansGujaratiBold", "BalooRegular", sans-serif !important;
+  font-weight: 700;
 }

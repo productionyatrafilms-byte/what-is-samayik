@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="./assets/css/style.css" />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+      href="./assets/plugins/swiper/swiper-bundle.min.css"
     />
 
     <style>
@@ -199,9 +199,56 @@
         display: none !important;
       }
 
+      /* Pranam arrow: on the navbar row, beside the 1-4 buttons, on the last slide */
+      .pranam-link {
+        position: absolute;
+        left: calc(50% + 15.5vw);
+        top: calc(50% + 15vw);
+        width: 8vw;
+        line-height: 0;
+        z-index: 999;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-50%) scale(1);
+        transition: opacity 0.4s ease;
+        animation: pranamPop 1s ease-in-out infinite;
+      }
+
+      .pranam-link.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .pranam-link img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .pranam-link span {
+        position: absolute;
+        left: 46%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        color: #fff;
+        font-family: "BalooRegular", sans-serif;
+        font-size: 1.5vw;
+        line-height: 1;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      @keyframes pranamPop {
+        0%, 100% { transform: translateY(-50%) scale(1); }
+        50% { transform: translateY(-50%) scale(1.12); }
+      }
+
+      /* anchored to the screen centre in vw, so it never drifts on resize */
       .right-container .title {
         position: absolute;
-        top: 6.5vw;
+        top: calc(50% - 21.6vw);
+        left: 50%;
+        transform: translateX(-50%);
         width: 30vw;
       }
       .right-container .title-img {
@@ -226,7 +273,7 @@
       }
       
        .title-1 .num, .title-1 .text{
-         text-shadow: -0.1vw 0.3vw 0.1vw rgba(0, 0, 0, 0.553)!important;
+         text-shadow: none !important;
          line-height: 1.2;
       }
 
@@ -257,9 +304,12 @@
         color: white;
       }
 
+      /* anchored to the centre of the screen in vw, so it never drifts on resize */
       .topics {
         position: absolute;
-        bottom: 5vw;
+        top: calc(50% + 19.1vw);
+        left: 50%;
+        transform: translateX(-50%);
         width: 20vw;
         height: auto;
         display: flex;
@@ -321,70 +371,90 @@
                 <div class="swiper-wrapper">
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-4/lavel 4_p1.mp4"
+                      src="./assets/videos/topic-4/1.mp4"
+                      preload="auto"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-4/lavel 4_p22.mp4"
+                      src="./assets/videos/topic-4/2.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-4/lavel 4_p3.mp4"
+                      src="./assets/videos/topic-4/3.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-4/lavel 4_p4.mp4"
+                      src="./assets/videos/topic-4/4.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-4/lavel 4_p5 v1.mp4"
+                      src="./assets/videos/topic-4/5.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-4/lavel 4_p6.mp4"
+                      src="./assets/videos/topic-4/6.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-4/lavel 4_p7.mp4"
+                      src="./assets/videos/topic-4/7.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-4/lavel 2_ p8.mp4"
+                      src="./assets/videos/topic-4/8.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-4/lavel 4_p9.mp4"
+                      src="./assets/videos/topic-4/9.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
                   </div>
                   <div class="swiper-slide">
                     <video
-                      src="./assets/videos/topic-4/lavel 4_p10.mp4"
+                      src="./assets/videos/topic-4/10.mp4"
+                      preload="none"
+                      loop
                       muted
                       playsinline
                     ></video>
@@ -457,25 +527,36 @@
           alt=""
         />
 
+        <a class="pranam-link" href="pranam.html">
+          <img src="./assets/images/pranam-arrow.png" alt="Pranam" />
+          <span data-lang-key="pranam"></span>
+        </a>
+
         <div class="topics">
           <a href="topic-1.html" class="topic">
             <span data-lang-key="num-1"></span>
+          <em class="topic-tip" data-lang-key="topic-1"></em>
           </a>
           <a href="topic-2.html" class="topic ">
             <span data-lang-key="num-2"></span>
+          <em class="topic-tip" data-lang-key="topic-2"></em>
           </a>
           <a href="topic-3.html" class="topic">
             <span data-lang-key="num-3"></span>
+          <em class="topic-tip" data-lang-key="topic-3"></em>
           </a>
           <a href="topic-4.html" class="topic active">
             <span data-lang-key="num-4"></span>
+          <em class="topic-tip" data-lang-key="topic-4"></em>
           </a>
         </div>
       </div>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="./assets/plugins/swiper/swiper-bundle.min.js"></script>
+    <script src="./assets/js/data.js"></script>
     <script src="./assets/js/app.js"></script>
+    <script src="./assets/js/sound.js"></script>
 
     <script>
   const prevBtn = document.querySelector(".prev-btn");
@@ -512,7 +593,10 @@
       prevBtn.classList.remove("is-hidden-nav");
     }
 
-    nextBtn.classList.remove("is-hidden-nav");
+    /* last slide: the Pranam arrow takes the place of the next button */
+    const isLast = currentSlide === totalSlides - 1;
+    nextBtn.classList.toggle("is-hidden-nav", isLast);
+    document.querySelector(".pranam-link").classList.toggle("is-visible", isLast);
   }
 
   function updateLayerRotation(index) {
@@ -539,6 +623,7 @@
       video.currentTime = 0;
 
       if (i === index) {
+        video.preload = "auto";
         video.play().catch(() => {});
       }
     });
@@ -559,7 +644,10 @@
     if (currentSlide < totalSlides - 1) {
       goToSlide(currentSlide + 1);
     } else {
-      window.location.href = "pranam.html";
+      /* let the arrow sound play before opening the Pranam page */
+      setTimeout(() => {
+        window.location.href = "pranam.html";
+      }, 700);
     }
   });
 
