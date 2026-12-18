@@ -1,6 +1,7 @@
 window.samayikData = {
-  "English": {
-    "title": "WHAT IS SAMAYIK ?",
+  English: {
+    title: "WHAT IS SAMAYIK ?",
+    "title-flower": "WHAT\nIS\nSAMAYIK",
     "topic-1": "Why should we do Samayik?",
     "topic-2": "Upkarans For Samayik",
     "topic-3": "What should we do during Samayik?",
@@ -9,9 +10,9 @@ window.samayikData = {
     "topic-2.2": "2. Upkarans For Samayik",
     "topic-3.3": "3. What should we do during Samayik?",
     "topic-4.4": "4. what should be avoided during Samayik?",
-    "pranam": "Pranam",
-    "home": "Home",
-    "click": "Click",
+    pranam: "Pranam",
+    home: "Home",
+    click: "Click",
     "num-1": "1",
     "num-2": "2",
     "num-3": "3",
@@ -34,8 +35,7 @@ window.samayikData = {
     "slide-2.1": "Katasana:\n A woolen aasan to sit during Samayik",
     "slide-2.2":
       "Muhapatti:\n A piece of cloth to place (hold) near mouth while speaking in order to save minute/microscopic Jeevs",
-    "slide-2.3":
-      "A Muhapatti also prevents spit, etc from falling on books",
+    "slide-2.3": "A Muhapatti also prevents spit, etc from falling on books",
     "slide-2.4":
       "It also serves as a reminder to us that we should control what we say to others",
     "slide-2.5":
@@ -49,14 +49,11 @@ window.samayikData = {
     "slide-3.1": "Samayik should be done for 48 minutes",
     "slide-3.2":
       "We should sit properly with a straight back & proper posture.",
-    "slide-3.3":
-      "We can recite Shree Navkar Mantra or do Jaap / Meditation",
-    "slide-3.4":
-      "We can listen to Guru Bhagwant’s pravachan in Upashray",
+    "slide-3.3": "We can recite Shree Navkar Mantra or do Jaap / Meditation",
+    "slide-3.4": "We can listen to Guru Bhagwant’s pravachan in Upashray",
     "slide-3.5": "We can learn Sutra or read religious books",
     "slide-3.6": "We can read or discuss religious stories",
-    "slide-3.7":
-      "We can recite Shree Navkar Mantra or do Jaap/Meditation",
+    "slide-3.7": "We can recite Shree Navkar Mantra or do Jaap/Meditation",
     "slide-4.1":
       "During Samayik, unnecessary conversation, impolite language, and the use of foul words should be avoided.",
     "slide-4.2":
@@ -72,11 +69,20 @@ window.samayikData = {
     "slide-4.9":
       "We must not use electricity or electronic equipment or instruct others to use them on our behalf",
     "slide-4.10":
-      "We should not look at the clock frequently or eagerly wait for Samayik to get over"
+      "We should not look at the clock frequently or eagerly wait for Samayik to get over",
+    "slide-5.1":
+      "Samayik is one of the important daily ritual practices of Jainism during which we try to come closer to our soul",
+    "slide-5.2":
+      "Samayik means to stay away from all sinful activities and practice equanimity for 48 minutes",
+    "slide-5.3":
+      "Samayik means to reduce worldly attachment & Hatred, which takes us closer to Moksh (salvation)",
+    "slide-5.4":
+      "Samayik is the path to become like Parmatma, because through Samayik our vices are reduced and virtues develop",
   },
 
-  "Hindi": {
-    "title": "सामायिक क्या है ?",
+  Hindi: {
+    title: "सामायिक क्या है ?",
+    "title-flower": "सामायिक\nक्या\nहै",
     "topic-1": "हमें सामायिक क्यों करनी चाहिए ?",
     "topic-2": "सामायिक के उपकरण",
     "topic-3": "सामायिक में क्या करना चाहिए?",
@@ -85,9 +91,9 @@ window.samayikData = {
     "topic-2.2": "२. सामायिक के उपकरण",
     "topic-3.3": "३. सामायिक में क्या करना चाहिए?",
     "topic-4.4": "४. सामायिक में क्या नहीं करना चाहिए?",
-    "pranam": "प्रणाम",
-    "home": "होम",
-    "click": "क्लिक",
+    pranam: "प्रणाम",
+    home: "होम",
+    click: "क्लिक",
     "num-1": "१",
     "num-2": "२",
     "num-3": "३",
@@ -104,8 +110,7 @@ window.samayikData = {
     "slide-1.8": "सामायिक से हमारा पुण्य बढ़ता है",
     "slide-1.9": "सामायिक से हमारा क्रोध कम होता है",
     "slide-1.10": "सामायिक से हम में क्षमा भाव और नम्रता बढ़ती हैं",
-    "slide-1.11":
-      "सामायिक से दुनिया के सभी जीवों के प्रति मैत्री भाव बढ़ता है",
+    "slide-1.11": "सामायिक से दुनिया के सभी जीवों के प्रति मैत्री भाव बढ़ता है",
     "slide-1.12": "सामायिक से हमारे कर्मों का क्षय होता है",
     "slide-2.1": "कटासना:\n सामायिक में बैठने के लिए ऊन का आसन",
     "slide-2.2":
@@ -113,8 +118,7 @@ window.samayikData = {
     "slide-2.3": "मुंहपट्टी होने से पुस्तक पर थूक आदि गिरने से बचता है।",
     "slide-2.4":
       "इससे हमें यह भी पता चलता है कि दूसरों को बोलते समय हमें नियंत्रण रखना चाहिए।",
-    "slide-2.5":
-      "चरवला:\n छोटे जीवों को बचाने के लिए ऊनी दशी वाली लकड़ी",
+    "slide-2.5": "चरवला:\n छोटे जीवों को बचाने के लिए ऊनी दशी वाली लकड़ी",
     "slide-2.6": "धोती - खेस:\n सामायिक में पहनने के कपड़े",
     "slide-2.7": "ठवणी\n धार्मिक पुस्तक रखने के लिए",
     "slide-2.8": "धार्मिक पुस्तक:\n",
@@ -145,11 +149,20 @@ window.samayikData = {
     "slide-4.9":
       "बिजली या इलेक्ट्रॉनिक उपकरणों का उपयोग नहीं करना चाहिए और दूसरों को हमारी ओर से उनका उपयोग करने का निर्देश नहीं देना चाहिए।",
     "slide-4.10":
-      "हमें बार - बार घड़ी की ओर देखकर ऐसा नहीं सोचना चाहिए कि “सामायिक कब पूरी होगी” ?"
+      "हमें बार - बार घड़ी की ओर देखकर ऐसा नहीं सोचना चाहिए कि “सामायिक कब पूरी होगी” ?",
+    "slide-5.1":
+      "सामायिक जैन धर्म के महत्त्वपूर्ण अनुष्ठानों में से एक है, जिसके दौरान हम अपनी आत्मा के नजदीक आने का प्रयास करते हैं।",
+    "slide-5.2":
+      "सामायिक का अर्थ है पापपूर्ण गतिविधियों से दूर रहना और 48 मिनट तक समभाव में रहने का अभ्यास करना",
+    "slide-5.3":
+      "सामायिक यानि सांसारिक राग द्वेष को कम करना जो हमें मोक्ष की नजदीक ले जाता है।",
+    "slide-5.4":
+      "परमात्मा जैसा बनने का मार्ग सामायिक से शुरु होता है क्योंकि सामायिक से हमारे अवगुण दूर होते हैं और गुण प्रगट होते हैं",
   },
 
-  "Gujarati": {
-    "title": "સામાયિક એટલે શું ?",
+  Gujarati: {
+    title: "સામાયિક એટલે શું ?",
+    "title-flower": "સામાયિક\nએટલે\nશું",
     "topic-1": "આપણે શા માટે સામાયિક કરવું જોઈએ ?",
     "topic-2": "સામાયિકના ઉપકરણ:",
     "topic-3": "સામાયિક દરમ્યાન શું કરવું જોઈએ?",
@@ -158,9 +171,9 @@ window.samayikData = {
     "topic-2.2": "૨. સામાયિકના ઉપકરણ:",
     "topic-3.3": "૩. સામાયિક દરમ્યાન શું કરવું જોઈએ?",
     "topic-4.4": "૪. સામાયિક દરમ્યાન શું ન કરવું જોઈએ?",
-    "pranam": "પ્રણામ",
-    "home": "ઘર",
-    "click": "ક્લિક",
+    pranam: "પ્રણામ",
+    home: "ઘર",
+    click: "ક્લિક",
     "num-1": "૧",
     "num-2": "૨",
     "num-3": "૩",
@@ -197,11 +210,9 @@ window.samayikData = {
     "slide-3.2": "આપણે પીઠ સીધી રાખી યોગ્ય મુદ્રામાં બેસવું જોઈએ.",
     "slide-3.3": "આપણે નવકાર મંત્ર ગણી શકીએ. અથવા જાપ કે ધ્યાન કરી શકીએ છીએ.",
     "slide-3.4": "ઉપાશ્રયમાં ગુરુભગવંતો નું પ્રવચન સાંભળી શકીએ છીએ.",
-    "slide-3.5":
-      "આપણે સૂત્ર શીખી શકીએ છીએ અથવા ધાર્મિક પુસ્તક વાંચી શકીએ છીએ.",
+    "slide-3.5": "આપણે સૂત્ર શીખી શકીએ છીએ અથવા ધાર્મિક પુસ્તક વાંચી શકીએ છીએ.",
     "slide-3.6": "આપણે ધાર્મિક વાર્તા વાંચી શકીએ અથવા ચર્ચા કરી શકીએ છીએ.",
-    "slide-3.7":
-      "આપણે એક જગ્યાથી બીજી જગ્યા જવા માટે ચરવળાનો ઉપયોગ કરવો જોઈએ.",
+    "slide-3.7": "આપણે એક જગ્યાથી બીજી જગ્યા જવા માટે ચરવળાનો ઉપયોગ કરવો જોઈએ.",
     "slide-4.1":
       "સામાયિક દરમિયાન બિનજરૂરી વાતચીત, અસભ્ય ભાષા અને અસભ્ય શબ્દોનો ઉપયોગ ટાળવો જોઈએ.",
     "slide-4.2":
@@ -217,6 +228,14 @@ window.samayikData = {
     "slide-4.9":
       "વીજળી અથવા ઈલેક્ટ્રોનિક સાધનોનો ઉપયોગ ન કરવો અને અન્ય લોકોને આપણા વતી તેનો ઉપયોગ કરવાની સૂચના ન આપવી",
     "slide-4.10":
-      "આપણે વારંવાર ઘડિયાળ તરફ જોવું જોઈએ નહીં અને સામાયિક સમાપ્ત થાય તેની રાહ જોવી જોઈએ નહીં."
-  }
+      "આપણે વારંવાર ઘડિયાળ તરફ જોવું જોઈએ નહીં અને સામાયિક સમાપ્ત થાય તેની રાહ જોવી જોઈએ નહીં.",
+    "slide-5.1":
+      "સામાયિક એ જૈન ધર્મની એક મહત્ત્વપૂર્ણ દૈનિક વિધિ છે, જે દરમિયાન આપણે આપણા આત્માની નજીક જવાનો પ્રયાસ કરીએ છીએ.",
+    "slide-5.2":
+      "સામાયિકનો અર્થ છે 48 મિનિટ સુધી પાપની પ્રવૃતિઓથી દૂર રહેવું અને સમતાનો અભ્યાસ કરવો.",
+    "slide-5.3":
+      "સામાયિક એટલે સાંસારિક રાગ-દ્વેષને ઘટાડવા, જે આપણને મોક્ષની નજીક લઈ જાય છે.",
+    "slide-5.4":
+      "સામાયિક એ પરમાત્મા જેવા બનવાનો માર્ગ છે, કારણ કે સામાયિક દ્વારા આપણા અવગુણો દૂર થાય છે અને ગુણો પ્રગટ થાય છે.",
+  },
 };
