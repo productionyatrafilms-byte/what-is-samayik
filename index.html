@@ -51,24 +51,21 @@
         transform: translate(-50%, -50%) scale(0.65);
       }
 
+      /* where each flower stops, as an angle on the arc (180deg = left, 90deg = top) */
       .topic-1 {
-        --final-top: 30%;
-        --final-left: 10%;
+        --end: 151deg;
       }
 
       .topic-2 {
-        --final-top: 9%;
-        --final-left: 35%;
+        --end: 110deg;
       }
 
       .topic-3 {
-        --final-top: 8%;
-        --final-left: 66%;
+        --end: 70deg;
       }
 
       .topic-4 {
-        --final-top: 30%;
-        --final-left: 90%;
+        --end: 29deg;
       }
 
       .topics .topic span {
@@ -232,189 +229,57 @@
         pointer-events: auto;
       }
 
+      /* The four flowers come in from the left and travel clockwise along one circle, the same curve as
+         the arch. Only the angle is animated, so they never leave the arc. */
+      @property --angle {
+        syntax: "<angle>";
+        inherits: false;
+        initial-value: 185deg;
+      }
+
+      body.page-open .topics .topic {
+        left: calc(50% + 45.75% * cos(var(--angle)));
+        top: calc(52.2% - 45.75% * sin(var(--angle)));
+        transform: translate(-50%, -50%);
+      }
+
       body.page-open .topic-1 {
-        animation: topic-1-move 1.5s linear(0, 0.15, 0.35, 0.58, 0.78, 0.92, 1)
-          forwards;
-        animation-delay: 2.5s;
+        animation:
+          arc-move 1.2s cubic-bezier(0.33, 1, 0.68, 1) 1.1s forwards,
+          arc-fade 0.4s linear 1.1s forwards;
       }
 
       body.page-open .topic-2 {
-        animation: topic-2-move 2s linear(0, 0.12, 0.3, 0.52, 0.72, 0.9, 1)
-          forwards;
-        animation-delay: 1.75s;
+        animation:
+          arc-move 1.6s cubic-bezier(0.33, 1, 0.68, 1) 0.8s forwards,
+          arc-fade 0.4s linear 0.8s forwards;
       }
 
       body.page-open .topic-3 {
-        animation: topic-3-move 2.4s linear(0, 0.1, 0.28, 0.5, 0.72, 0.9, 1)
-          forwards;
-        animation-delay: 1s;
+        animation:
+          arc-move 2s cubic-bezier(0.33, 1, 0.68, 1) 0.5s forwards,
+          arc-fade 0.4s linear 0.5s forwards;
       }
 
       body.page-open .topic-4 {
-        animation: topic-4-move 2.6s linear(0, 0.1, 0.25, 0.45, 0.65, 0.85, 1)
-          forwards;
-        animation-delay: 0.15s;
+        animation:
+          arc-move 2.4s cubic-bezier(0.33, 1, 0.68, 1) 0.2s forwards,
+          arc-fade 0.4s linear 0.2s forwards;
       }
 
-      @keyframes topic-1-move {
-        0% {
-          top: 45%;
-          left: 7%;
-          opacity: 0;
-          transform: translate(-50%, -50%) scale(1);
+      @keyframes arc-move {
+        from {
+          --angle: 185deg;
         }
 
-        50% {
-          top: 40%;
-          left: 7%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        100% {
-          top: 30%;
-          left: 10%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
+        to {
+          --angle: var(--end);
         }
       }
 
-      @keyframes topic-2-move {
-        0% {
-          top: 45%;
-          left: 7%;
-          opacity: 0;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        25% {
-          top: 25%;
-          left: 15%;
+      @keyframes arc-fade {
+        to {
           opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        50% {
-          top: 20%;
-          left: 18%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        75% {
-          top: 12%;
-          left: 30%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        100% {
-          top: 9.2%;
-          left: 35%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-      }
-
-      @keyframes topic-3-move {
-        0% {
-          top: 45%;
-          left: 7%;
-          opacity: 0;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        20% {
-          top: 25%;
-          left: 15%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        40% {
-          top: 12%;
-          left: 30%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        60% {
-          top: 8%;
-          left: 46%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        80% {
-          top: 8%;
-          left: 50%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        100% {
-          top: 10%;
-          left: 66%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-      }
-
-      @keyframes topic-4-move {
-        0% {
-          top: 45%;
-          left: 7%;
-          opacity: 0;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        15% {
-          top: 25%;
-          left: 15%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        30% {
-          top: 13%;
-          left: 30%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        45% {
-          top: 8%;
-          left: 46%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        60% {
-          top: 8%;
-          left: 58%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        75% {
-          top: 13%;
-          left: 70%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        90% {
-          top: 20%;
-          left: 82%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
-
-        100% {
-          top: 30%;
-          left: 90%;
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
         }
       }
     </style>
