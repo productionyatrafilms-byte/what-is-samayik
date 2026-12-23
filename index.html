@@ -176,6 +176,8 @@
       .page-title .outer {
         display: block;
         width: 100%;
+        /* same petal spin as the four topic flowers */
+        animation: spin 6s linear infinite;
         scale: 1;
         transition: scale 0.35s ease;
       }
@@ -192,9 +194,21 @@
         transform: translate(-50%, -50%);
       }
 
+      .page-title .flower-num {
+        position: absolute;
+        top: 26.5%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        color: #69194f;
+        font-family: "BalooRegular";
+        font-size: 1.9vw;
+        line-height: 1;
+      }
+
       .page-title .flower-text {
         position: absolute;
-        top: 38.5%;
+        top: 41%;
         left: 50%;
         transform: translate(-50%, -50%);
         width: 60%;
@@ -203,14 +217,14 @@
         color: #69194f;
         font-family: "BalooRegular";
         font-weight: 700;
-        font-size: 2.3vw;
+        font-size: 1.8vw;
         line-height: 1;
         letter-spacing: 0.02em;
       }
 
       body[data-lang="hi"] .page-title .flower-text,
       body[data-lang="gu"] .page-title .flower-text {
-        font-size: 2vw;
+        font-size: 1.65vw;
         line-height: 1.15;
       }
 
@@ -415,6 +429,7 @@
       <a class="topic topic-5" href="topic-5.html">
         <img class="outer" src="./assets/images/outer-circle.png" alt="" />
         <img class="inner" src="./assets/images/circle.png" alt="" />
+        <span class="flower-num" data-lang-key="num-1"></span>
         <span class="flower-text" data-lang-key="title-flower"></span>
       </a>
     </div>
@@ -429,7 +444,7 @@
     <div class="topics-wrapper">
       <div class="topics">
         <a class="topic topic-1" href="topic-1.html">
-          <span class="num num-1" data-lang-key="num-1"></span>
+          <span class="num num-1" data-lang-key="num-2"></span>
           <span class="text text-1" data-lang-key="topic-1"></span>
           <div class="outer-flower">
             <img class="outer" src="./assets/images/outer-circle.png" alt="" />
@@ -438,7 +453,7 @@
         </a>
 
         <a class="topic topic-2" href="topic-2.html">
-          <span class="num num-2" data-lang-key="num-2"></span>
+          <span class="num num-2" data-lang-key="num-3"></span>
           <span class="text text-2" data-lang-key="topic-2"></span>
           <div class="outer-flower">
             <img class="outer" src="./assets/images/outer-circle.png" alt="" />
@@ -447,7 +462,7 @@
         </a>
 
         <a class="topic topic-3" href="topic-3.html">
-          <span class="num num-3" data-lang-key="num-3"></span>
+          <span class="num num-3" data-lang-key="num-4"></span>
           <span class="text text-3" data-lang-key="topic-3"></span>
           <div class="outer-flower">
             <img class="outer" src="./assets/images/outer-circle.png" alt="" />
@@ -456,7 +471,7 @@
         </a>
 
         <a class="topic topic-4" href="topic-4.html">
-          <span class="num num-4" data-lang-key="num-4"></span>
+          <span class="num num-4" data-lang-key="num-5"></span>
           <span class="text text-4" data-lang-key="topic-4"></span>
           <div class="outer-flower">
             <img class="outer" src="./assets/images/outer-circle.png" alt="" />

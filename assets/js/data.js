@@ -1,7 +1,7 @@
 window.samayikData = {
   English: {
     title: "WHAT IS SAMAYIK ?",
-    "title-flower": "WHAT\nIS\nSAMAYIK",
+    "title-flower": "WHAT\nIS\nSAMAYIK?",
     "topic-1": "Why should we do Samayik?",
     "topic-2": "Upkarans For Samayik",
     "topic-3": "What should we do during Samayik?",
@@ -17,6 +17,7 @@ window.samayikData = {
     "num-2": "2",
     "num-3": "3",
     "num-4": "4",
+    "num-5": "5",
     "slide-1.1": "It purifies our soul",
     "slide-1.2":
       "It keeps us away from violence and makes our soul progress towards non - violence",
@@ -82,8 +83,8 @@ window.samayikData = {
 
   Hindi: {
     title: "सामायिक क्या है ?",
-    "title-flower": "सामायिक\nक्या\nहै",
-    "topic-1": "हमें सामायिक क्यों करनी चाहिए ?",
+    "title-flower": "सामायिक\nक्या\nहै?",
+    "topic-1": "हमें सामायिक क्यों करनी \nचाहिए ?",
     "topic-2": "सामायिक के उपकरण",
     "topic-3": "सामायिक में क्या करना चाहिए?",
     "topic-4": "सामायिक में क्या नहीं करना चाहिए?",
@@ -98,6 +99,7 @@ window.samayikData = {
     "num-2": "२",
     "num-3": "३",
     "num-4": "४",
+    "num-5": "५",
     "slide-1.1": "सामायिक हमारी आत्मा को शुद्ध करता है",
     "slide-1.2":
       "सामायिक हिंसा से हमें दूर रखता है और हमारी आत्मा को अहिंसा के नज़दीक ले जाता है ।",
@@ -162,7 +164,7 @@ window.samayikData = {
 
   Gujarati: {
     title: "સામાયિક એટલે શું ?",
-    "title-flower": "સામાયિક\nએટલે\nશું",
+    "title-flower": "સામાયિક\nએટલે\nશું?",
     "topic-1": "આપણે શા માટે સામાયિક કરવું જોઈએ ?",
     "topic-2": "સામાયિકના ઉપકરણ:",
     "topic-3": "સામાયિક દરમ્યાન શું કરવું જોઈએ?",
@@ -178,6 +180,7 @@ window.samayikData = {
     "num-2": "૨",
     "num-3": "૩",
     "num-4": "૪",
+    "num-5": "૫",
     "slide-1.1": "સામાયિક આપણા આત્માને શુદ્ધ કરે છે",
     "slide-1.2":
       "સામાયિક આપણી જાતને હિંસા થી દૂર રાખે છે અને આપણા આત્માને અહિંસા તરફ લઈ જાય છે.",
