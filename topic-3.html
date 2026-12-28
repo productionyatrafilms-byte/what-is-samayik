@@ -172,6 +172,12 @@
         box-sizing: border-box;
       }
 
+      /* the turning wheel's see-through corners reach over the previous arrow: let clicks pass */
+      .left-container .outer-layer > img,
+      .left-container .inner-layer > img {
+        pointer-events: none;
+      }
+
       .swiper-nav-btn {
         position: absolute;
         top: 50%;
@@ -236,14 +242,6 @@
         text-shadow: none !important;
       }
       /* NAV BUTTON HOVER IMAGE */
-      .prev-btn:hover {
-        content: url("./assets/images/prev-btn-active.png");
-      }
-
-      .next-btn:hover {
-        content: url("./assets/images/next-btn-active.png");
-      }
-
       /* TOPIC DEFAULT */
       .topics .topic {
         color: #5b220f;

@@ -178,6 +178,12 @@
         box-sizing: border-box;
       }
 
+      /* the turning wheel's see-through corners reach over the previous arrow: let clicks pass */
+      .left-container .outer-layer > img,
+      .left-container .inner-layer > img {
+        pointer-events: none;
+      }
+
       .swiper-nav-btn {
         position: absolute;
         top: 50%;
@@ -241,14 +247,6 @@
       .title-1 .num,
       .title-1 .text {
         text-shadow: none !important;
-      }
-
-      .prev-btn:hover {
-        content: url("./assets/images/prev-btn-active.png");
-      }
-
-      .next-btn:hover {
-        content: url("./assets/images/next-btn-active.png");
       }
 
       .topics .topic {
@@ -478,10 +476,13 @@
                 <span data-lang-key="slide-1.4"></span>
               </div>
               <div class="swiper-slide">
-                <span data-lang-key="slide-1.7"></span>
+                <span data-lang-key="slide-1.5"></span>
               </div>
               <div class="swiper-slide">
-                <span data-lang-key="slide-1.5"></span>
+                <span data-lang-key="slide-1.6"></span>
+              </div>
+              <div class="swiper-slide">
+                <span data-lang-key="slide-1.7"></span>
               </div>
               <div class="swiper-slide">
                 <span data-lang-key="slide-1.8"></span>
@@ -497,9 +498,6 @@
               </div>
               <div class="swiper-slide">
                 <span data-lang-key="slide-1.12"></span>
-              </div>
-              <div class="swiper-slide">
-                <span data-lang-key="slide-1.5"></span>
               </div>
             </div>
           </div>

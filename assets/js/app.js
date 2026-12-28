@@ -12,6 +12,25 @@ function setActiveButton(activeBtn) {
   if (activeBtn) activeBtn.classList.add("active");
 }
 
+// a slide too long for its box gets smaller text (in vw, so it keeps scaling with the window)
+function fitSlides() {
+  document.querySelectorAll(".content-swiper .swiper-slide").forEach((slide) => {
+    slide.style.fontSize = "";
+    const text = slide.firstElementChild;
+    if (!text) return;
+
+    let size = (parseFloat(getComputedStyle(slide).fontSize) / window.innerWidth) * 100;
+    while (text.offsetHeight > slide.clientHeight && size > 0.9) {
+      size -= 0.05;
+      slide.style.fontSize = size + "vw";
+    }
+  });
+}
+
+// the web font changes line lengths, so measure again once it has arrived
+document.fonts.ready.then(fitSlides);
+document.fonts.addEventListener("loadingdone", fitSlides);
+
 // apply language
 function applyLanguage(lang) {
   const langData = translations[lang];
@@ -38,6 +57,7 @@ function applyLanguage(lang) {
   });
 
   localStorage.setItem(STORAGE_KEY, lang);
+  fitSlides();
 }
 
 // detect refresh

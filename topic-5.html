@@ -170,6 +170,12 @@
         box-sizing: border-box;
       }
 
+      /* the turning wheel's see-through corners reach over the previous arrow: let clicks pass */
+      .left-container .outer-layer > img,
+      .left-container .inner-layer > img {
+        pointer-events: none;
+      }
+
       .swiper-nav-btn {
         position: absolute;
         top: 50%;
@@ -231,14 +237,6 @@
        .title-1 .num, .title-1 .text{
          text-shadow: none !important;
          line-height: 1.2;
-      }
-
-      .prev-btn:hover {
-        content: url("./assets/images/prev-btn-active.png");
-      }
-
-      .next-btn:hover {
-        content: url("./assets/images/next-btn-active.png");
       }
 
       .topics .topic {
@@ -374,7 +372,7 @@
           <img class="title-img" src="assets/images/title.png" alt="" />
           <div class="title-1">
   
-            <div class="text" data-lang-key="title"></div>
+            <div class="text" data-lang-key="topic-5.5"></div>
           </div>
         </div>
         <img
